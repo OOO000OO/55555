@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Все пользователи - Тикет-Система{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Все пользователи</h1>
+    <p>Управление пользователями системы</p>
+</div>
+
+<div class="tickets-section">
+    <div class="tickets-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>ФИО</th>
+                    <th>Роль</th>
+                    <th>Email</th>
+                    <th>Дата регистрации</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td><strong>#{{ user.id }}</strong></td>
+                    <td>{{ user.username }}</td>
+                    <td>
+                        <span class="role role-{{ user.role }}">
+                            {{ user.role }}
+                        </span>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.created_at.strftime('%d.%m.%Y') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem;">
+                        <p style="color: var(--gray); font-size: 1.1rem;">Пользователей пока нет</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

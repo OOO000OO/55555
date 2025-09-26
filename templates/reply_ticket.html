@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Ответ на заявку - Тикет-Система{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Ответ на заявку</h1>
+    <p>Обработка заявки пользователя</p>
+</div>
+
+<div class="card">
+    <div class="ticket-header">
+        <h2>Заявка #{{ ticket.id }}: {{ ticket.title }}</h2>
+        <span class="status status-{{ ticket.status.replace(' ', '-') }}">
+            {{ ticket.status }}
+        </span>
+    </div>
+
+    <div class="ticket-info">
+        <div class="info-item">
+            <strong>Автор</strong>
+            {{ ticket.author.username }}
+        </div>
+        <div class="info-item">
+            <strong>Email</strong>
+            {{ ticket.author.email }}
+        </div>
+        <div class="info-item">
+            <strong>Дата создания</strong>
+            {{ ticket.date_created.strftime('%d.%m.%Y %H:%M') }}
+        </div>
+    </div>
+
+    <div class="ticket-description">
+        <h3>Описание проблемы</h3>
+        <div class="description-content">
+            {{ ticket.description }}
+        </div>
+    </div>
+
+    <form method="POST" class="form-container" style="max-width: 100%; margin-top: 2rem;">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.status.label }}
+            {{ form.status(class="form-control") }}
+        </div>
+
+        <div class="form-group">
+            {{ form.reply.label }}
+            {{ form.reply(class="form-control", rows=6) }}
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('all_tickets') }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

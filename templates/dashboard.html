@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="card">
+        <h2><i class='bx bx-user-circle'></i> Добро пожаловать, {{ username }}!</h2>
+        <p style="color: var(--gray); margin-bottom: 2rem;">Управляйте своими заявками в одном месте</p>
+
+        <div class="dashboard-actions">
+            <a href="{{ url_for('create_ticket') }}" class="btn btn-primary loading">
+                <i class='bx bx-plus'></i> 📝 Создать новую заявку
+            </a>
+        </div>
+
+        <div class="tickets-section">
+            <h3><i class='bx bx-list-ul'></i> Ваши заявки</h3>
+
+            {% if tickets %}
+            <div class="tickets-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class='bx bx-stats'></i> Статус</th>
+                            <th><i class='bx bx-message'></i> Тема</th>
+                            <th><i class='bx bx-calendar'></i> Дата создания</th>
+                            <th><i class='bx bx-cog'></i> Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in tickets %}
+                        <tr class="ticket-item">
+                            <td>
+                                <span class="status status-{{ ticket.status|lower|replace(' ', '-') }}">
+                                    <i class='bx bx-{% if ticket.status == "Новая" %}time{% elif ticket.status == "В работе" %}cog{% elif ticket.status == "Решена" %}check{% else %}x{% endif %}'></i>
+                                    {{ ticket.status }}
+                                </span>
+                            </td>
+                            <td>{{ ticket.title }}</td>
+                            <td>{{ ticket.date_created.strftime('%d.%m.%Y %H:%M') }}</td>
+                            <td>
+                                <a href="{{ url_for('view_ticket', ticket_id=ticket.id) }}"
+                                   class="btn btn-sm btn-info">
+                                    <i class='bx bx-show'></i> Просмотреть
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="no-tickets" style="text-align: center; padding: 3rem; color: var(--gray);">
+                <i class='bx bx-inbox' style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                <p style="font-size: 1.2rem;">У вас пока нет заявок</p>
+                <p style="margin-top: 0.5rem;">Создайте первую заявку и мы поможем вам!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

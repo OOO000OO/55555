@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - SupportSystem{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Добро пожаловать в SupportSystem</h1>
+    <p>Эффективное управление заявками и проблемами</p>
+
+    <div class="hero-buttons">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('create_ticket') }}" class="btn btn-primary btn-lg">
+                ➕ Создать новую заявку
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg">
+                📋 Мои заявки
+            </a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                🔑 Войти в систему
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg">
+                📝 Зарегистрироваться
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>🚀 Быстро</h3>
+        <p>Создавайте заявки за несколько кликов</p>
+    </div>
+    <div class="feature-card">
+        <h3>👥 Удобно</h3>
+        <p>Отслеживайте статус ваших обращений</p>
+    </div>
+    <div class="feature-card">
+        <h3>🛡️ Надежно</h3>
+        <p>Все данные защищены и сохранены</p>
+    </div>
+</div>
+{% endblock %}
